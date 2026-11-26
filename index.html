@@ -1,0 +1,1561 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RideX - Electric Vehicles</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg:#09090e;
+    --surface:#111119;
+    --surface2:#191923;
+    --purple:#9333ea;
+    --light:#bd83ff;
+    --text:#f7f4ff;
+    --muted:#9693a5;
+    --border:rgba(255,255,255,.09);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,sans-serif;
+}
+
+button,input { font-family:inherit; }
+button { cursor:pointer; }
+
+nav {
+    height:75px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(9,9,14,.93);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+
+.logo {
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:-1.5px;
+    cursor:pointer;
+}
+
+.logo span { color:var(--light); }
+
+.nav-links {
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a {
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:700;
+}
+
+.nav-links a:hover { color:white; }
+
+.nav-right {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.language-btn,.nav-compare {
+    padding:11px 16px;
+    border-radius:9px;
+    font-weight:800;
+}
+
+.language-btn {
+    background:var(--surface);
+    color:white;
+    border:1px solid var(--border);
+}
+
+.nav-compare {
+    background:var(--purple);
+    color:white;
+    border:0;
+}
+
+.menu-toggle {
+    display:none;
+    background:none;
+    border:0;
+    color:white;
+    font-size:25px;
+}
+
+.hero {
+    min-height:610px;
+    padding:100px 8%;
+    display:flex;
+    align-items:center;
+    background:
+        linear-gradient(90deg,#09090e 5%,rgba(9,9,14,.92) 38%,rgba(9,9,14,.2)),
+        linear-gradient(0deg,#09090e,transparent 40%),
+        url("images/surrons/Light Bee.png") center right/contain no-repeat;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-content {
+    max-width:650px;
+    position:relative;
+    z-index:2;
+}
+
+.hero-tag {
+    display:inline-block;
+    padding:9px 15px;
+    color:var(--light);
+    background:rgba(147,51,234,.14);
+    border:1px solid rgba(147,51,234,.3);
+    border-radius:30px;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    margin-bottom:25px;
+}
+
+.hero h1 {
+    font-size:clamp(48px,7vw,84px);
+    line-height:.98;
+    letter-spacing:-5px;
+    font-weight:900;
+}
+
+.hero h1 span { color:var(--light); }
+
+.hero p {
+    color:var(--muted);
+    line-height:1.8;
+    max-width:480px;
+    margin:25px 0 32px;
+    font-size:15px;
+}
+
+.hero-buttons {
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.btn-primary,.btn-secondary {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px 22px;
+    border-radius:10px;
+    font-weight:800;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.btn-primary {
+    background:var(--purple);
+    color:white;
+}
+
+.btn-primary:hover {
+    background:#a84af5;
+    transform:translateY(-2px);
+}
+
+.btn-secondary {
+    background:rgba(255,255,255,.07);
+    color:white;
+    border:1px solid var(--border);
+}
+
+.section { padding:80px 8%; }
+
+.section-heading { margin-bottom:32px; }
+
+.section-heading small {
+    color:var(--light);
+    font-weight:900;
+    letter-spacing:2px;
+    font-size:11px;
+}
+
+.section-heading h2 {
+    font-size:clamp(30px,4vw,43px);
+    font-weight:900;
+    letter-spacing:-1.5px;
+    margin-top:10px;
+}
+
+.section-heading p {
+    color:var(--muted);
+    margin-top:12px;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.categories {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.category-card {
+    height:250px;
+    border-radius:18px;
+    overflow:hidden;
+    position:relative;
+    background-size:cover;
+    background-position:center;
+    border:1px solid var(--border);
+    cursor:pointer;
+}
+
+.category-card::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,rgba(9,9,14,.95),rgba(9,9,14,.12));
+}
+
+.category-card-content {
+    position:absolute;
+    left:28px;
+    bottom:28px;
+    z-index:2;
+}
+
+.category-card h3 {
+    font-size:28px;
+    font-weight:900;
+}
+
+.category-card p {
+    color:#c4bdce;
+    font-size:13px;
+    margin-top:7px;
+}
+
+.category-card button {
+    margin-top:16px;
+    background:var(--purple);
+    color:white;
+    border:0;
+    padding:10px 16px;
+    border-radius:8px;
+    font-weight:800;
+}
+
+.catalog-section { background:#0c0c13; }
+
+.catalog-controls {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.filters {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.filter-btn {
+    padding:10px 15px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--muted);
+    border-radius:9px;
+    font-size:12px;
+    font-weight:800;
+}
+
+.filter-btn.active,.filter-btn:hover {
+    color:white;
+    background:var(--purple);
+    border-color:var(--purple);
+}
+
+.search-box {
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:white;
+    border-radius:10px;
+    padding:12px 15px;
+    width:250px;
+    outline:none;
+}
+
+.search-box:focus { border-color:var(--purple); }
+
+.vehicle-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.vehicle-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.vehicle-card:hover {
+    transform:translateY(-5px);
+    border-color:rgba(189,131,255,.5);
+}
+
+.vehicle-image {
+    height:210px;
+    background:#191923;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.vehicle-image img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:12px;
+    transition:.3s;
+}
+
+.vehicle-card:hover .vehicle-image img {
+    transform:scale(1.05);
+}
+
+.vehicle-type {
+    position:absolute;
+    top:13px;
+    left:13px;
+    background:rgba(147,51,234,.9);
+    color:white;
+    padding:6px 10px;
+    border-radius:6px;
+    font-size:10px;
+    font-weight:900;
+    z-index:2;
+}
+
+.favorite-btn {
+    position:absolute;
+    top:12px;
+    right:12px;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:rgba(0,0,0,.6);
+    border:1px solid rgba(255,255,255,.2);
+    color:white;
+    font-size:18px;
+    z-index:2;
+}
+
+.favorite-btn.active { color:#ff5b8d; }
+
+.vehicle-info { padding:19px; }
+
+.vehicle-brand {
+    color:var(--light);
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.vehicle-info h3 {
+    margin-top:7px;
+    font-size:21px;
+    font-weight:900;
+}
+
+.vehicle-description {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin-top:9px;
+    min-height:38px;
+}
+
+.quick-specs {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:15px;
+}
+
+.quick-spec {
+    background:var(--surface2);
+    padding:10px;
+    border-radius:8px;
+}
+
+.quick-spec small {
+    color:var(--muted);
+    display:block;
+    font-size:10px;
+    margin-bottom:5px;
+}
+
+.quick-spec strong { font-size:12px; }
+
+/* CENA POJAZDU */
+.vehicle-price {
+    margin-top:15px;
+    padding:12px;
+    background:rgba(147,51,234,.12);
+    border:1px solid rgba(147,51,234,.25);
+    border-radius:9px;
+}
+
+.vehicle-price small {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:5px;
+}
+
+.vehicle-price strong {
+    color:var(--light);
+    font-size:17px;
+    font-weight:900;
+}
+
+.vehicle-actions {
+    display:flex;
+    gap:8px;
+    margin-top:16px;
+}
+
+.details-btn,.add-compare-btn {
+    flex:1;
+    padding:10px 7px;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:900;
+}
+
+.details-btn {
+    background:var(--purple);
+    color:white;
+    border:0;
+}
+
+.add-compare-btn {
+    background:transparent;
+    border:1px solid var(--border);
+    color:white;
+}
+
+.empty-message {
+    color:var(--muted);
+    padding:30px;
+    text-align:center;
+    grid-column:1/-1;
+}
+
+.compare-container {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.compare-top {
+    padding:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+}
+
+.compare-top h3 { font-size:17px; }
+
+.clear-btn {
+    background:transparent;
+    color:#ff6c91;
+    border:0;
+    font-weight:800;
+}
+
+.compare-content { overflow-x:auto; }
+
+.compare-table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+.compare-table th,.compare-table td {
+    text-align:left;
+    padding:15px 18px;
+    border-bottom:1px solid var(--border);
+    font-size:12px;
+}
+
+.compare-table th { color:var(--light); }
+
+.compare-table td:first-child {
+    color:var(--muted);
+    font-weight:800;
+}
+
+.compare-empty {
+    padding:40px;
+    text-align:center;
+    color:var(--muted);
+}
+
+.about-box {
+    background:linear-gradient(120deg,#191123,#111119);
+    border:1px solid rgba(147,51,234,.2);
+    border-radius:20px;
+    padding:45px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:30px;
+}
+
+.about-box h2 {
+    font-size:35px;
+    font-weight:900;
+    margin:12px 0;
+}
+
+.about-box p {
+    color:var(--muted);
+    line-height:1.8;
+    max-width:650px;
+    font-size:14px;
+}
+
+.about-logo {
+    font-size:65px;
+    font-weight:900;
+    color:var(--light);
+}
+
+footer {
+    padding:35px 8%;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+footer p {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.modal {
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:rgba(0,0,0,.82);
+    backdrop-filter:blur(8px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show { display:flex; }
+
+.modal-content {
+    width:100%;
+    max-width:760px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    position:relative;
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+.modal-close {
+    position:absolute;
+    top:13px;
+    right:13px;
+    z-index:5;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:rgba(0,0,0,.7);
+    color:white;
+    font-size:21px;
+}
+
+.modal-image {
+    height:280px;
+    background:#191923;
+}
+
+.modal-image img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:15px;
+}
+
+.modal-info { padding:25px; }
+
+.modal-info h2 {
+    font-size:29px;
+    margin:8px 0 12px;
+}
+
+.modal-info p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.modal-specs {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.spec {
+    padding:14px;
+    background:var(--surface2);
+    border-radius:10px;
+}
+
+.spec small {
+    color:var(--muted);
+    display:block;
+    margin-bottom:6px;
+    font-size:11px;
+}
+
+.spec strong { font-size:13px; }
+
+.modal-note {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.6;
+    margin-top:18px;
+}
+
+.source-link {
+    display:inline-block;
+    margin-top:15px;
+    color:var(--light);
+    font-size:12px;
+    font-weight:800;
+    text-decoration:none;
+}
+
+.source-link:hover { text-decoration:underline; }
+
+@media(max-width:900px) {
+    .vehicle-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:650px) {
+    nav { padding:0 5%; }
+
+    .menu-toggle { display:block; }
+
+    .nav-links {
+        display:none;
+        position:absolute;
+        top:75px;
+        left:0;
+        right:0;
+        padding:20px;
+        background:#111119;
+        flex-direction:column;
+        border-bottom:1px solid var(--border);
+    }
+
+    .nav-links.open { display:flex; }
+    .nav-compare { display:none; }
+
+    .hero {
+        min-height:550px;
+        padding:70px 6%;
+        background-size:auto 60%;
+        background-position:center right;
+    }
+
+    .hero h1 { letter-spacing:-3px; }
+    .section { padding:60px 6%; }
+    .categories { grid-template-columns:1fr; }
+    .vehicle-grid { grid-template-columns:1fr; }
+    .search-box { width:100%; }
+    .about-box { padding:28px; }
+    .about-logo { display:none; }
+    footer { padding:30px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo" onclick="scrollToSection('home')">Ride<span>X</span></div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home" data-i18n="home">Strona główna</a>
+        <a href="#vehicles" data-i18n="vehicles">Pojazdy</a>
+        <a href="#compare" data-i18n="compare">Porównywarka</a>
+        <a href="#about" data-i18n="about">O nas</a>
+    </div>
+
+    <div class="nav-right">
+        <button class="language-btn" onclick="toggleLanguage()" id="languageBtn">PL</button>
+        <button class="nav-compare" onclick="scrollToSection('compare')" data-i18n="compare">Porównaj</button>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-tag">ELECTRIC VEHICLES PLATFORM</div>
+        <h1>RIDE YOUR<br><span>FUTURE.</span></h1>
+        <p data-i18n="heroText">
+            Odkrywaj świat elektrycznych pojazdów. Przeglądaj modele,
+            poznawaj ich parametry i porównuj je w jednym miejscu.
+        </p>
+        <div class="hero-buttons">
+            <a href="#vehicles" class="btn-primary" data-i18n="explore">Odkryj pojazdy →</a>
+            <a href="#compare" class="btn-secondary" data-i18n="compare">Porównaj</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <small>KATEGORIE</small>
+        <h2 data-i18n="chooseVehicle">Wybierz swój pojazd</h2>
+        <p data-i18n="chooseText">Znajdź kategorię, która Cię interesuje.</p>
+    </div>
+
+    <div class="categories">
+        <div class="category-card"
+             style="background-image:linear-gradient(90deg,rgba(9,9,14,.8),rgba(9,9,14,.1)),url('images/surrons/Light Bee.png')"
+             onclick="setFilter('surron')">
+            <div class="category-card-content">
+                <h3>SURRON</h3>
+                <p data-i18n="surronText">Elektryczne motocykle</p>
+                <button data-i18n="viewModels">Zobacz modele →</button>
+            </div>
+        </div>
+
+        <div class="category-card"
+             style="background-image:linear-gradient(90deg,rgba(9,9,14,.8),rgba(9,9,14,.1)),url('images/scooters/G2.png')"
+             onclick="setFilter('scooter')">
+            <div class="category-card-content">
+                <h3>KUKIRIN</h3>
+                <p data-i18n="scooterText">Elektryczne hulajnogi</p>
+                <button data-i18n="viewModels">Zobacz modele →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section catalog-section" id="vehicles">
+    <div class="section-heading">
+        <small>KATALOG</small>
+        <h2 data-i18n="catalogTitle">Odkryj pojazdy</h2>
+        <p data-i18n="catalogText">Przeglądaj modele i poznawaj ich specyfikacje.</p>
+    </div>
+
+    <div class="catalog-controls">
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all')" data-i18n="all">Wszystkie</button>
+            <button class="filter-btn" data-filter="surron" onclick="setFilter('surron')">Surron</button>
+            <button class="filter-btn" data-filter="scooter" onclick="setFilter('scooter')" data-i18n="scooters">Hulajnogi</button>
+            <button class="filter-btn" data-filter="favorites" onclick="setFilter('favorites')">♥ <span data-i18n="favorites">Ulubione</span></button>
+        </div>
+
+        <input class="search-box" id="searchInput"
+               placeholder="Szukaj pojazdu..."
+               oninput="renderVehicles()">
+    </div>
+
+    <div class="vehicle-grid" id="vehicleGrid"></div>
+</section>
+
+<section class="section" id="compare">
+    <div class="section-heading">
+        <small>COMPARISON</small>
+        <h2 data-i18n="compareTitle">Porównaj pojazdy</h2>
+        <p data-i18n="compareText">Dodaj pojazdy z katalogu i zestaw ich parametry.</p>
+    </div>
+
+    <div class="compare-container">
+        <div class="compare-top">
+            <h3 data-i18n="selected">Wybrane pojazdy</h3>
+            <button class="clear-btn" onclick="clearComparison()" data-i18n="clear">Wyczyść wszystko</button>
+        </div>
+        <div class="compare-content" id="compareContent">
+            <div class="compare-empty" data-i18n="emptyCompare">
+                Nie wybrano jeszcze żadnych pojazdów.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="about-box">
+        <div>
+            <small style="color:var(--light);font-weight:900;letter-spacing:2px">ABOUT RIDEX</small>
+            <h2>Electric. Different. RideX.</h2>
+            <p data-i18n="aboutText">
+                RideX to katalog elektrycznych pojazdów. Możesz odkrywać modele,
+                poznawać ich parametry i porównywać je w jednym miejscu.
+            </p>
+        </div>
+        <div class="about-logo">RX</div>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">Ride<span>X</span></div>
+    <p>© 2026 RideX. <span data-i18n="rights">Wszystkie prawa zastrzeżone.</span></p>
+    <p>Electric Vehicles Platform</p>
+</footer>
+
+<div class="modal" id="vehicleModal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">×</button>
+
+        <div class="modal-image">
+            <img id="modalImage" src="" alt="">
+        </div>
+
+        <div class="modal-info">
+            <div class="vehicle-brand" id="modalBrand"></div>
+            <h2 id="modalName"></h2>
+            <p id="modalDescription"></p>
+            <div class="modal-specs" id="modalSpecs"></div>
+            <div class="modal-note" id="modalNote"></div>
+            <a class="source-link" id="modalSource" href="#" target="_blank" rel="noopener">
+                Źródło specyfikacji ↗
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================
+// RIDEX VEHICLE DATABASE
+// ============================================
+
+const vehicles = [
+{
+    id:1,
+    name:"Ultra Bee",
+    brand:"Surron",
+    type:"surron",
+    year:"2026 HP",
+    image:"images/surrons/Ultra Bee.png",
+    price:"31 000 zł",
+    description:"Surron Ultra Bee HP - elektryczny motocykl terenowy.",
+    descriptionEN:"Surron Ultra Bee HP - electric off-road motorcycle.",
+    power:"21.5 kW (24.5 kW Turbo)",
+    speed:"95 km/h",
+    battery:"74 V / 60 Ah",
+    range:"Do 115 km",
+    weight:"88.5 kg",
+    torque:"520 Nm",
+    charging:"2.5 h (20-80%)",
+    tires:"Przód 19\", tył 18\"",
+    brakes:"Hamulce tarczowe",
+    waterproof:"Brak podanej klasy IP",
+    source:"https://eu.surron.com/ultrabee/hp",
+    note:"Dane dotyczą wersji Ultra Bee HP 2026. Zasięg deklarowany przy prędkości 50 km/h. Wersje Ultra Bee z innych lat mogą mieć inne parametry."
+},
+{
+    id:2,
+    name:"Light Bee",
+    brand:"Surron",
+    type:"surron",
+    year:"2026",
+    image:"images/surrons/Light Bee.png",
+    price:"20 500 zł",
+    description:"Surron Light Bee - lekki elektryczny motocykl.",
+    descriptionEN:"Surron Light Bee - lightweight electric motorcycle.",
+    power:"10 kW",
+    speed:"80 km/h",
+    battery:"72 V / 35 Ah",
+    range:"Do 75 km",
+    weight:"Brak danych w znalezionej karcie 2026",
+    torque:"295 Nm",
+    charging:"Brak danych w znalezionej karcie 2026",
+    tires:"Brak danych w znalezionej karcie 2026",
+    brakes:"Brak danych w znalezionej karcie 2026",
+    waterproof:"Brak danych",
+    source:"https://eu.surron.com/",
+    note:"Dane dotyczą Light Bee 2026. Producent podaje zasięg przy 40 km/h. Starsza Light Bee X 2025 ma inne parametry: 8 kW, 60 V / 40 Ah, 75 km/h i masę 57 kg."
+},
+{
+    id:3,
+    name:"G2",
+    brand:"KuKirin",
+    type:"scooter",
+    year:"2026",
+    image:"images/scooters/G2.png",
+    price:"2 000 zł",
+    description:"KuKirin G2 - elektryczna hulajnoga z silnikiem 800 W.",
+    descriptionEN:"KuKirin G2 - electric scooter with an 800 W motor.",
+    power:"800 W",
+    speed:"45 km/h",
+    battery:"48 V / 15 Ah",
+    range:"Do 55 km",
+    weight:"25.3 kg",
+    torque:"29 Nm",
+    charging:"8-9 h",
+    tires:"10\", bezdętkowe",
+    brakes:"Tarczowe, przód i tył",
+    waterproof:"IP54",
+    source:"https://www.kukirin-scooter.com/products/kukirin-g2-electric-scooter",
+    note:"Dane dotyczą standardowej wersji G2 800 W. Istnieje również wariant G2 VMP o mocy 500 W i ograniczonej prędkości maksymalnej 25 km/h."
+},
+{
+    id:4,
+    name:"G2 Pro",
+    brand:"KuKirin",
+    type:"scooter",
+    year:"VMP",
+    image:"images/scooters/G2 Pro.png",
+    price:"2 500 zł",
+    description:"KuKirin G2 Pro - kompaktowa hulajnoga elektryczna.",
+    descriptionEN:"KuKirin G2 Pro - compact electric scooter.",
+    power:"500 W",
+    speed:"25 km/h",
+    battery:"48 V / 15.6 Ah",
+    range:"Do 65 km",
+    weight:"22.3 kg",
+    torque:"22 Nm",
+    charging:"7-8 h",
+    tires:"9\", bezdętkowe",
+    brakes:"Brak szczegółu w tabeli producenta",
+    waterproof:"IP54",
+    source:"https://www.kukirin-scooter.com/products/kukirin-g2-pro-vmp-electric-scooter",
+    note:"Dane dotyczą wersji G2 Pro VMP. Wariant ABE ma deklarowaną prędkość maksymalną 20 km/h."
+},
+{
+    id:5,
+    name:"G2 Max",
+    brand:"KuKirin",
+    type:"scooter",
+    year:"Standard",
+    image:"images/scooters/G2 Max.png",
+    price:"3 300 zł",
+    description:"KuKirin G2 Max - hulajnoga z akumulatorem 20.8 Ah.",
+    descriptionEN:"KuKirin G2 Max - scooter with a 20.8 Ah battery.",
+    power:"1000 W",
+    speed:"55 km/h",
+    battery:"48 V / 20.8 Ah",
+    range:"Do 70 km",
+    weight:"31.72 kg",
+    torque:"25.04 Nm",
+    charging:"10-11 h",
+    tires:"10\", pneumatyczne",
+    brakes:"Tarczowe, przód i tył",
+    waterproof:"IP54",
+    source:"https://www.kukirin-scooter.com/products/kukirin-g2-max-electric-scooter",
+    note:"Zasięg maksymalny jest wartością deklarowaną przez producenta i zależy od warunków testu."
+},
+{
+    id:6,
+    name:"G2 Master",
+    brand:"KuKirin",
+    type:"scooter",
+    year:"Standard",
+    image:"images/scooters/G2 Master.png",
+    price:"4 700 zł",
+    description:"KuKirin G2 Master - hulajnoga z dwoma silnikami.",
+    descriptionEN:"KuKirin G2 Master - dual-motor electric scooter.",
+    power:"2 × 1000 W",
+    speed:"Do 60 km/h (dual)",
+    battery:"52 V / 20.8 Ah",
+    range:"Do 70 km",
+    weight:"33.1 kg",
+    torque:"26 Nm",
+    charging:"7-8 h",
+    tires:"10\", bezdętkowe",
+    brakes:"Tarczowe",
+    waterproof:"IP54",
+    source:"https://www.kukirin-scooter.com/products/kukirin-g2-master-electric-scooter",
+    note:"Producent podaje różne poziomy prędkości dla trybu jednego i dwóch silników. Wartości zależą od wersji."
+},
+{
+    id:7,
+    name:"G4",
+    brand:"KuKirin",
+    type:"scooter",
+    year:"2026",
+    image:"images/scooters/G4.png",
+    price:"4 200 zł",
+    description:"KuKirin G4 - hulajnoga z silnikiem 2000 W.",
+    descriptionEN:"KuKirin G4 - electric scooter with a 2000 W motor.",
+    power:"2000 W",
+    speed:"70 km/h",
+    battery:"60 V / 20 Ah",
+    range:"Do 75 km",
+    weight:"35.5 kg",
+    torque:"Co najmniej 38 Nm",
+    charging:"10-11 h",
+    tires:"11\", bezdętkowe",
+    brakes:"Tarczowe, przód i tył",
+    waterproof:"IP54",
+    source:"https://www.kukirin-scooter.com/products/kukirin-g4-off-road-electric-scooter",
+    note:"Parametry dotyczą karty modelu G4 dostępnej w katalogu producenta."
+},
+{
+    id:8,
+    name:"G4 Ultra",
+    brand:"KuKirin",
+    type:"scooter",
+    year:"2026",
+    image:"images/scooters/G4 Ultra.png",
+    price:"5 000 zł",
+    description:"KuKirin G4 Ultra - model z dwoma silnikami 1200 W.",
+    descriptionEN:"KuKirin G4 Ultra - model with two 1200 W motors.",
+    power:"2 × 1200 W",
+    speed:"70 km/h",
+    battery:"60 V / 20 Ah",
+    range:"Do 80 km",
+    weight:"37.6 kg",
+    torque:"Co najmniej 30 Nm",
+    charging:"5-6 h",
+    tires:"11\", bezdętkowe",
+    brakes:"Tarczowe, przód i tył",
+    waterproof:"IPX4",
+    source:"https://www.kukirin-scooter.com/products/kukirin-g4-ultra-electric-scooter",
+    note:"Dane pochodzą z karty G4 Ultra. Producent deklaruje zasięg do 80 km."
+},
+{
+    id:9,
+    name:"G4 Max",
+    brand:"KuKirin",
+    type:"scooter",
+    year:"Standard",
+    image:"images/scooters/G4 Max.png",
+    price:"9 500 zł",
+    description:"KuKirin G4 Max - duża hulajnoga z dwoma silnikami.",
+    descriptionEN:"KuKirin G4 Max - large dual-motor electric scooter.",
+    power:"2 × 1600 W",
+    speed:"Do 86 km/h (dual)",
+    battery:"60 V / 35.2 Ah",
+    range:"Do 95 km",
+    weight:"64 kg",
+    torque:"41 Nm",
+    charging:"Około 7-8 h",
+    tires:"12\", pneumatyczne",
+    brakes:"Hydrauliczne tarczowe + e-brake",
+    waterproof:"IP54",
+    source:"https://kukirinofficial.com/products/kukirin-g4-max-electric-scooter",
+    note:"Dane G4 Max różnią się pomiędzy kartami sprzedawców. 86 km/h dotyczy trybu dwóch silników. Przed publikacją warto potwierdzić dokładną wersję."
+}
+];
+
+// ============================================
+// TRANSLATIONS
+// ============================================
+
+const translations = {
+    pl: {
+        home:"Strona główna",
+        vehicles:"Pojazdy",
+        compare:"Porównaj",
+        about:"O nas",
+        heroText:"Odkrywaj świat elektrycznych pojazdów. Przeglądaj modele, poznawaj ich parametry i porównuj je w jednym miejscu.",
+        explore:"Odkryj pojazdy →",
+        chooseVehicle:"Wybierz swój pojazd",
+        chooseText:"Znajdź kategorię, która Cię interesuje.",
+        surronText:"Elektryczne motocykle",
+        scooterText:"Elektryczne hulajnogi",
+        viewModels:"Zobacz modele →",
+        catalogTitle:"Odkryj pojazdy",
+        catalogText:"Przeglądaj modele i poznawaj ich specyfikacje.",
+        all:"Wszystkie",
+        scooters:"Hulajnogi",
+        favorites:"Ulubione",
+        search:"Szukaj pojazdu...",
+        details:"Szczegóły",
+        addCompare:"Porównaj +",
+        removeCompare:"Usuń",
+        compareTitle:"Porównaj pojazdy",
+        compareText:"Dodaj pojazdy z katalogu i zestaw ich parametry.",
+        selected:"Wybrane pojazdy",
+        clear:"Wyczyść wszystko",
+        emptyCompare:"Nie wybrano jeszcze żadnych pojazdów.",
+        aboutText:"RideX to katalog elektrycznych pojazdów. Możesz odkrywać modele, poznawać ich parametry i porównywać je w jednym miejscu.",
+        rights:"Wszystkie prawa zastrzeżone.",
+        noResults:"Nie znaleziono pojazdów.",
+        maxCompare:"Możesz porównać maksymalnie 3 pojazdy.",
+        alreadyAdded:"Ten pojazd jest już w porównywarce.",
+        price:"Cena",
+        power:"Moc",
+        speed:"Prędkość maksymalna",
+        battery:"Akumulator",
+        range:"Zasięg",
+        weight:"Waga",
+        torque:"Moment obrotowy",
+        charging:"Czas ładowania",
+        tires:"Opony",
+        brakes:"Hamulce",
+        waterproof:"Odporność na wodę",
+        year:"Wersja",
+        category:"Kategoria",
+        source:"Źródło",
+        surronCategory:"Motocykl elektryczny",
+        scooterCategory:"Hulajnoga elektryczna"
+    },
+    en: {
+        home:"Home",
+        vehicles:"Vehicles",
+        compare:"Compare",
+        about:"About",
+        heroText:"Discover the world of electric vehicles. Browse models, explore specifications and compare them in one place.",
+        explore:"Explore vehicles →",
+        chooseVehicle:"Choose your vehicle",
+        chooseText:"Find the category you're interested in.",
+        surronText:"Electric motorcycles",
+        scooterText:"Electric scooters",
+        viewModels:"View models →",
+        catalogTitle:"Explore vehicles",
+        catalogText:"Browse models and explore their specifications.",
+        all:"All",
+        scooters:"Scooters",
+        favorites:"Favorites",
+        search:"Search vehicles...",
+        details:"Details",
+        addCompare:"Compare +",
+        removeCompare:"Remove",
+        compareTitle:"Compare vehicles",
+        compareText:"Add vehicles from the catalog and compare their specifications.",
+        selected:"Selected vehicles",
+        clear:"Clear all",
+        emptyCompare:"No vehicles selected yet.",
+        aboutText:"RideX is an electric vehicle catalog. Discover models, explore specifications and compare them in one place.",
+        rights:"All rights reserved.",
+        noResults:"No vehicles found.",
+        maxCompare:"You can compare a maximum of 3 vehicles.",
+        alreadyAdded:"This vehicle is already in comparison.",
+        price:"Price",
+        power:"Power",
+        speed:"Top speed",
+        battery:"Battery",
+        range:"Range",
+        weight:"Weight",
+        torque:"Torque",
+        charging:"Charging time",
+        tires:"Tires",
+        brakes:"Brakes",
+        waterproof:"Water resistance",
+        year:"Version",
+        category:"Category",
+        source:"Source",
+        surronCategory:"Electric motorcycle",
+        scooterCategory:"Electric scooter"
+    }
+};
+
+let language = "pl";
+let currentFilter = "all";
+let comparison = [];
+
+let favorites = JSON.parse(
+    localStorage.getItem("ridex_favorites") || "[]"
+);
+
+function t(key) {
+    return translations[language][key] || key;
+}
+
+// ============================================
+// VEHICLE CATALOG
+// ============================================
+
+function renderVehicles() {
+    const grid = document.getElementById("vehicleGrid");
+    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    let filtered = vehicles.filter(vehicle => {
+        const matchesFilter =
+            currentFilter === "all" ||
+            (currentFilter === "favorites" && favorites.includes(vehicle.id)) ||
+            vehicle.type === currentFilter;
+
+        const matchesSearch =
+            vehicle.name.toLowerCase().includes(search) ||
+            vehicle.brand.toLowerCase().includes(search);
+
+        return matchesFilter && matchesSearch;
+    });
+
+    grid.innerHTML = "";
+
+    if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-message">${t("noResults")}</div>`;
+        return;
+    }
+
+    filtered.forEach(vehicle => {
+        const favorite = favorites.includes(vehicle.id);
+        const compared = comparison.includes(vehicle.id);
+
+        const description = language === "pl"
+            ? vehicle.description
+            : vehicle.descriptionEN;
+
+        const card = document.createElement("article");
+        card.className = "vehicle-card";
+
+        card.innerHTML = `
+            <div class="vehicle-image">
+                <span class="vehicle-type">${vehicle.brand}</span>
+
+                <button class="favorite-btn ${favorite ? "active" : ""}"
+                    onclick="toggleFavorite(${vehicle.id})">
+                    ${favorite ? "♥" : "♡"}
+                </button>
+
+                <img src="${vehicle.image}"
+                    alt="${vehicle.brand} ${vehicle.name}"
+                    onerror="this.style.opacity='0.15'">
+            </div>
+
+            <div class="vehicle-info">
+                <div class="vehicle-brand">${vehicle.brand} · ${vehicle.year}</div>
+                <h3>${vehicle.name}</h3>
+                <p class="vehicle-description">${description}</p>
+
+                <div class="vehicle-price">
+                    <small>${t("price")}</small>
+                    <strong>${vehicle.price}</strong>
+                </div>
+
+                <div class="quick-specs">
+                    <div class="quick-spec">
+                        <small>${t("power")}</small>
+                        <strong>${vehicle.power}</strong>
+                    </div>
+                    <div class="quick-spec">
+                        <small>${t("battery")}</small>
+                        <strong>${vehicle.battery}</strong>
+                    </div>
+                    <div class="quick-spec">
+                        <small>${t("speed")}</small>
+                        <strong>${vehicle.speed}</strong>
+                    </div>
+                    <div class="quick-spec">
+                        <small>${t("range")}</small>
+                        <strong>${vehicle.range}</strong>
+                    </div>
+                </div>
+
+                <div class="vehicle-actions">
+                    <button class="details-btn"
+                        onclick="openDetails(${vehicle.id})">
+                        ${t("details")}
+                    </button>
+
+                    <button class="add-compare-btn"
+                        onclick="toggleComparison(${vehicle.id})">
+                        ${compared ? "✓ " + t("removeCompare") : t("addCompare")}
+                    </button>
+                </div>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+}
+
+// ============================================
+// FILTERS
+// ============================================
+
+function setFilter(filter) {
+    currentFilter = filter;
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.filter === filter
+        );
+    });
+
+    renderVehicles();
+    scrollToSection("vehicles");
+}
+
+// ============================================
+// FAVORITES
+// ============================================
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+    } else {
+        favorites.push(id);
+    }
+
+    localStorage.setItem(
+        "ridex_favorites",
+        JSON.stringify(favorites)
+    );
+
+    renderVehicles();
+}
+
+// ============================================
+// DETAILS MODAL
+// ============================================
+
+function openDetails(id) {
+    const vehicle = vehicles.find(item => item.id === id);
+    if (!vehicle) return;
+
+    document.getElementById("modalImage").src = vehicle.image;
+    document.getElementById("modalImage").alt =
+        vehicle.brand + " " + vehicle.name;
+
+    document.getElementById("modalBrand").textContent =
+        vehicle.brand + " · " + vehicle.year;
+
+    document.getElementById("modalName").textContent = vehicle.name;
+
+    document.getElementById("modalDescription").textContent =
+        language === "pl" ? vehicle.description : vehicle.descriptionEN;
+
+    const specs = [
+        ["price", vehicle.price],
+        ["power", vehicle.power],
+        ["speed", vehicle.speed],
+        ["battery", vehicle.battery],
+        ["range", vehicle.range],
+        ["weight", vehicle.weight],
+        ["torque", vehicle.torque],
+        ["charging", vehicle.charging],
+        ["tires", vehicle.tires],
+        ["brakes", vehicle.brakes],
+        ["waterproof", vehicle.waterproof]
+    ];
+
+    document.getElementById("modalSpecs").innerHTML =
+        specs.map(([key,value]) => `
+            <div class="spec">
+                <small>${t(key)}</small>
+                <strong>${value}</strong>
+            </div>
+        `).join("");
+
+    document.getElementById("modalNote").textContent =
+        vehicle.note;
+
+    const source = document.getElementById("modalSource");
+    source.href = vehicle.source;
+    source.textContent = t("source") + " ↗";
+
+    document.getElementById("vehicleModal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("vehicleModal").classList.remove("show");
+}
+
+function closeModalOutside(event) {
+    if (event.target.id === "vehicleModal") {
+        closeModal();
+    }
+}
+
+// ============================================
+// COMPARISON
+// ============================================
+
+function toggleComparison(id) {
+    if (comparison.includes(id)) {
+        comparison = comparison.filter(item => item !== id);
+    } else {
+        if (comparison.length >= 3) {
+            alert(t("maxCompare"));
+            return;
+        }
+
+        comparison.push(id);
+    }
+
+    renderComparison();
+    renderVehicles();
+}
+
+function clearComparison() {
+    comparison = [];
+    renderComparison();
+    renderVehicles();
+}
+
+function renderComparison() {
+    const container = document.getElementById("compareContent");
+
+    if (!comparison.length) {
+        container.innerHTML = `
+            <div class="compare-empty">${t("emptyCompare")}</div>
+        `;
+        return;
+    }
+
+    const selected = comparison
+        .map(id => vehicles.find(vehicle => vehicle.id === id))
+        .filter(Boolean);
+
+    const rows = [
+        ["price","price"],
+        ["power","power"],
+        ["speed","speed"],
+        ["battery","battery"],
+        ["range","range"],
+        ["weight","weight"],
+        ["torque","torque"],
+        ["charging","charging"],
+        ["tires","tires"],
+        ["brakes","brakes"],
+        ["waterproof","waterproof"]
+    ];
+
+    let html = `
+        <table class="compare-table">
+            <thead>
+                <tr>
+                    <th>${t("category")}</th>
+                    ${selected.map(v => `<th>${v.brand} ${v.name}</th>`).join("")}
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    rows.forEach(([key,property]) => {
+        html += `
+            <tr>
+                <td>${t(key)}</td>
+                ${selected.map(v => `<td>${v[property]}</td>`).join("")}
+            </tr>
+        `;
+    });
+
+    html += `
+            <tr>
+                <td></td>
+                ${selected.map(v => `
+                    <td>
+                        <button class="clear-btn"
+                            onclick="toggleComparison(${v.id})">
+                            ${t("removeCompare")}
+                        </button>
+                    </td>
+                `).join("")}
+            </tr>
+            </tbody>
+        </table>
+    `;
+
+    container.innerHTML = html;
+}
+
+// ============================================
+// LANGUAGE
+// ============================================
+
+function toggleLanguage() {
+    language = language === "pl" ? "en" : "pl";
+
+    document.getElementById("languageBtn").textContent =
+        language.toUpperCase();
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        element.textContent = t(key);
+    });
+
+    document.getElementById("searchInput").placeholder = t("search");
+
+    renderVehicles();
+    renderComparison();
+}
+
+// ============================================
+// NAVIGATION
+// ============================================
+
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+    });
+});
+
+// ============================================
+// KEYBOARD
+// ============================================
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeModal();
+    }
+});
+
+// ============================================
+// START
+// ============================================
+
+renderVehicles();
+renderComparison();
+
+</script>
+</body>
+</html>
